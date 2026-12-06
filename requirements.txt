@@ -1,0 +1,13 @@
+# Analysis environment (Python 3.12). CosmoBolognaLib, REVOLVER, VIDE 2.0 and SIF are built separately:
+# see docs/reproducing.md.
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+emcee>=3.1
+h5py>=3.10
+corner>=2.2
+psutil>=5.9          # VERSUS runner only
+pytest>=8.0
+# optional cross-checks in scripts/setup_aletheia_truth.py: colossus, camb
+# VERSUS finder: pip install VERSUS

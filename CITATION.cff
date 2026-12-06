@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, together with the void-finder and model papers listed in the README."
+title: "Void-finder robustness to tracer density in void size function cosmology"
+authors:
+  - family-names: "Kommireddy"
+    given-names: "Arun Mitra"
+    affiliation: "BITS Pilani"
+repository-code: "https://github.com/stardust2443/Void_Finders_BitVF"
+license: MIT
+date-released: "2026-12-06"
+keywords:
+  - cosmic voids
+  - void size function
+  - void finders
+  - cosmological parameter inference
+  - N-body simulations

@@ -1,0 +1,155 @@
+{
+  "_comment": "Single source of truth for geometry, binning and tracer densities (Phase 0, 2026-11-07). Loaded by scripts/voidpipe/config.py. Change values here, not in individual scripts.",
+  "geometries": {
+    "dm250": {
+      "_comment": "Central sub-cube [375,625]^3 of the 1000 Mpc/h Aletheia box; NOT periodic. Void centres kept >= border_pad from each face.",
+      "box_lo": 375.0,
+      "box_side": 250.0,
+      "border_pad": 20.0,
+      "periodic": false,
+      "cleaning_box_lo": {
+        "_comment": "clean_voids_simple.py sets box_lo = min(particle x-min, raw-void x-min) and applies it to all 3 axes, so the border cut is shifted by 0.15-0.74 Mpc/h per subsample. V_eff is unchanged (210^3). Values verified against the cleaned catalogues 2026-11-07.",
+        "20p": 374.846,
+        "10p": 374.586,
+        "5p": 374.33,
+        "2_5p": 374.264
+      }
+    },
+    "halo1000": {
+      "box_lo": 0.0,
+      "box_side": 1000.0,
+      "border_pad": 20.0,
+      "periodic": true
+    }
+  },
+  "tracers": {
+    "dm250": {
+      "_comment": "Particle counts = line counts of data/subsamples/DM_particles_ss{frac}_250cube.dat (checked 2026-11-07).",
+      "20p": 9901671,
+      "10p": 4950835,
+      "5p": 2475417,
+      "2_5p": 1237708
+    }
+  },
+  "binning": {
+    "legacy_forarun": {
+      "_comment": "Reference log bins of the BitVF DM validation (Sartori) (20 centres, 1.59-15.08). Upper edge 16.0: voids above are dropped (<=1 void per DM sample).",
+      "centres": [
+        1.591446,
+        1.791403,
+        2.016484,
+        2.269845,
+        2.55504,
+        2.876068,
+        3.237432,
+        3.644199,
+        4.102074,
+        4.617479,
+        5.197642,
+        5.850699,
+        6.58581,
+        7.413284,
+        8.344726,
+        9.393199,
+        10.57341,
+        11.9019,
+        13.39732,
+        15.08062
+      ]
+    }
+  },
+  "jackknife": {
+    "n_side": 4
+  },
+  "dm_scale_cuts": {
+    "20p": 8.0,
+    "10p": 8.0,
+    "5p": 8.0,
+    "2_5p": 10.0
+  },
+  "fiducials": {
+    "_comment": "Select with env var VOID_FIDUCIAL (default 'aletheia'). Read via scripts/voidpipe/cosmology.py. 'aletheia' confirmed with the user 2026-11-08.",
+    "aletheia": {
+      "_comment": "Aletheia Model 0 (Esposito et al. 2024, arXiv:2406.08539, Table 1): omega_b=0.02244, omega_c=0.1206, h=0.67, n_s=0.97, A_s=2.127e-9, sigma12(z=0)=0.825; 1500^3 particles, L=1000 Mpc/h. Particle mass from the halo files (2.6192e10 Msun/h) gives Omega_m=0.3185. sigma8 = 0.825 * sigma(8 Mpc/h)/sigma(12 Mpc) with EH98 (numpy); scripts/setup_aletheia_truth.py recomputes it with colossus and writes configs/aletheia_derived.json, which overrides sigma8 if present. UPDATE 2026-11-09: n_s = 0.96 (0.97 is a typo in Esposito et al. 2024, confirmed by F. Marulli); sigma8 from CBL CAMB.",
+      "Omega_m": 0.31865,
+      "sigma8": 0.82785,
+      "Omega_b": 0.04999,
+      "h": 0.67,
+      "n_s": 0.96,
+      "A_s": 2.127e-09,
+      "k_pivot": 0.05,
+      "tau": 0.0925,
+      "sigma12": 0.825
+    },
+    "planck18": {
+      "_comment": "LEGACY: values used for all results before 2026-11-08 (Planck 2018). Not the Aletheia cosmology.",
+      "Omega_m": 0.315,
+      "sigma8": 0.811,
+      "Omega_b": 0.0493,
+      "h": 0.6736,
+      "n_s": 0.9649,
+      "A_s": 2.194e-09,
+      "k_pivot": 0.05,
+      "tau": 0.0925
+    }
+  },
+  "void_model": {
+    "delta_v_NL": -0.79,
+    "b_eff_dm": 1.0001
+  },
+  "halo_samples": {
+    "_comment": "b_eff per fiducial lives in configs/aletheia_derived.json (aletheia, from setup_aletheia_truth.py). planck18 values below are the legacy ones (computed with masses wrongly multiplied by h and ~8% mis-parsed masses).",
+    "b_eff_planck18_legacy": {
+      "100P": 1.0211,
+      "75P": 0.9583,
+      "50P": 0.9108,
+      "30P": 0.8623
+    },
+    "rmin": {
+      "100P": 18.0,
+      "75P": 18.0,
+      "50P": 16.0,
+      "30P": 20.0
+    },
+    "rmin_bins": {
+      "_comment": "2026-11-15: chi2 rule with >= 20 voids per bin (CBL master, seed 42). F depends on R_min in the bins; the JK line in joint_jackknife_bias_z0_bins_master.json used the larger cuts in rmin_bins_large (>= 5 voids). Convention pending Federico.",
+      "B30_50": 18,
+      "B50_75": 20,
+      "B75_100": 18,
+      "B100_200": 18,
+      "B200_500": 22,
+      "B500_inf": 27
+    },
+    "_rmin_comment": "2026-11-15: >= 20 voids per VSF bin is the default (VOID_MIN_COUNT); previous config copies: run_config_20261114_pre_master.json",
+    "rmin_bins_large": {
+      "_comment": "2026-11-14, >= 5 voids per bin; bins consistent with the cumulative line",
+      "B30_50": 18,
+      "B75_100": 27,
+      "B100_200": 27,
+      "B200_500": 30,
+      "B500_inf": 27
+    },
+    "rmin_revolver": {
+      "_comment": "2026-11-14, chi2 rule, >= 20 voids per bin",
+      "100P": 20.0,
+      "75P": 22.0,
+      "50P": 22.0,
+      "30P": 20.0
+    }
+  },
+  "dm_scale_cuts_chi2_rule": {
+    "_comment": "2026-11-09 R_min scan (6-10) at the Aletheia truth, V_eff 210^3: smallest R_min with chi2/nu <= 2 and p >= 0.05 (supervisor's criterion). Not yet the default (dm_scale_cuts); adopt after the re-runs and review. 5p touch R7 is borderline (chi2/nu 1.94, p 0.07); CENTER passes at the scan floor R6, untested below. UPDATE 2026-11-09: the TOUCH R7-R10 ladder shows Omega_m unstable below R8 (5% R7 truth 94%, 10% R7 99%) and stable over R8-R10 for 10%/5%; the chi2+stability choice is 8/8/8/10 = dm_scale_cuts (kept as default). These chi2-only cuts are superseded.",
+    "touch": {
+      "20p": 7,
+      "10p": 8,
+      "5p": 7,
+      "2_5p": 10
+    },
+    "center": {
+      "20p": 6,
+      "10p": 8,
+      "5p": 6,
+      "2_5p": 6
+    }
+  }
+}

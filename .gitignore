@@ -1,0 +1,24 @@
+# Simulation data and every pipeline product (regenerable, large, or not ours to distribute)
+AletheiaForArun/
+data/
+logs/
+vide_runs/
+vide_pipeline/data/
+versus_pipeline/data/
+sif_pipeline/data/
+*.h5
+*.npy
+*.npz
+*.fits
+*.log
+
+# Python, environments, OS and editor files
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
