@@ -32,6 +32,10 @@ every catalogue through **the same cleaning and the same likelihood**:
 | VERSUS | spherical, excursion-set inspired | Findlay & Nadathur 2026, arXiv:2605.03779 |
 | SIF / exodus | spherical excursion set | Palmieri, [lucapalmi/sif](https://github.com/lucapalmi/sif) (set up, not yet run on Aletheia) |
 
+None of these finders is my work. BitVF was developed by Sartori et al. and is distributed in CosmoBolognaLib;
+the other finders come from their own authors. This project uses them as published, runs them on the same
+haloes, and tests them against each other.
+
 Then we **dilute the haloes at random** (90 % … 6 % of the parent sample, several dilution seeds), keep each
 finder's calibration fixed at full density, and ask how the Ω_m–σ_8 posterior degrades.
 The expectation to test is that BitVF, which reconstructs the dynamics instead of reading the
@@ -128,15 +132,17 @@ The analysis itself needs a CosmoBolognaLib build with Python bindings (`CBL_HOM
 Aletheia halo catalogues, which are not public and are not included here. Run order and data layout are in
 [docs/reproducing.md](docs/reproducing.md).
 
-## Contributions to shared tools
+## My contributions to CosmoBolognaLib
 
-- Found that CosmoBolognaLib's `BitVFbox` never passed the user seed to the optimal-transport reconstruction, so
-  runs were not reproducible. The maintainers had already fixed it on master; all catalogues here were regenerated
-  with a fixed seed (R01).
-- Fixed a BitVF crash when a tracer sits within floating-point error of a grid-cell face (oriented face selection
-  with a tolerance, plus a Boost regression test). Pushed to a CosmoBolognaLib review branch; not yet merged (R05).
-- Found that CBL's Vdn size function returns wrong values at isolated points of the bias grid, and added a median
-  filter in the fitters and a guard in the likelihood. Not yet reported upstream (R07).
+I am listed as a contributor (voids) in the CosmoBolognaLib documentation. Items that came up in this project:
+
+- A small bug fix in BitVF's box code (part of the void module): it crashed when a tracer sat within
+  floating-point error of a grid-cell face. The fix uses
+  oriented face selection with a tolerance, plus a Boost regression test. Pushed to a review branch; not yet
+  merged (R05).
+- Reports from testing, not code contributions: BitVF box runs ignored the user seed (already fixed on master by
+  the maintainers when I found it, R01), and the Vdn size function returns wrong values at isolated points of the
+  bias grid, which I work around in my own fitters (not yet reported upstream, R07).
 
 ## Acknowledgements
 
