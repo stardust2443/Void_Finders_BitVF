@@ -13,8 +13,8 @@ and the working results of the post-thesis project that answers this question on
 **Supervisor:** Prof. Federico Marulli (University of Bologna / INAF)  
 **Follows:** MSc thesis, [`stardust2443/cosmology_thesis`](https://github.com/stardust2443/cosmology_thesis)
 (what changed since then: [docs/from_thesis.md](docs/from_thesis.md))  
-**Status:** in progress. A lead-author paper is in preparation, so every number below is a working result.
-Results that depend on settings still being revised are marked *provisional*.
+**Status:** in progress. Nothing here is published or peer reviewed; every number below is a working result
+and may change. Results that rest on settings since replaced are marked as such.
 
 ---
 
@@ -53,41 +53,50 @@ to agree (R̂ < 1.01). Details: [docs/methods.md](docs/methods.md).
 ## Results so far
 
 Full tables, with what was measured and what is interpretation, are in [docs/results.md](docs/results.md)
-(IDs R01–R18). The headlines:
+(IDs R01–R18). **In short: the expected advantage of BitVF has not shown up so far.** At its current settings
+(50 reconstructions) BitVF's calibration drifts with tracer density and its fits fail at higher density than those
+of the watershed finders. Most of the usable density range is set by the shared cleaning, not by the finder.
 
 1. **The shared cleaning has a discreteness floor.** Counting tracers to δ = −0.79 cannot return a radius below
    R_floor = (3 / 4π·0.21·n̄)^{1/3} ≈ 1.04 × the mean tracer separation. With the calibration fixed, diluted VSFs
-   fit at every density when R_min ≳ 2 R_floor and are biased (F high by 4–8σ) below it, for BitVF and REVOLVER
-   alike. The limit comes from the cleaning, not from the finder (R02).
-2. **With the same cleaning, BitVF and REVOLVER share one calibration line.** F at b_eff σ_8 = 0.87:
-   1.412 ± 0.021 (BitVF) vs 1.417 ± 0.023 (REVOLVER); VERSUS centres need a much larger F (1.58) (R11).
-   At full density the truth lies inside the 95 % region for all 13 accepted catalogues and inside the 68 % region for 8 (R12).
-3. **Density sweep, BitVF with one reconstruction (provisional).** Where the fixed-F VSF fit first fails:
-   VERSUS at ≈ 80 % of 100P, REVOLVER ≈ 47 %, BitVF ≈ 49 %, VIDE 2.0 ≈ 36 %. Passing the fit is not the same as
-   being unbiased. BitVF stays tight and centred on the truth down to ≈ 60 %. VIDE 2.0 passes to lower density
-   but its Ω_m runs low, and REVOLVER's Ω_m medians sit low at every density (R13, R14).
-4. **BitVF with 50 reconstructions (current baseline).** Reconstruction-seed scatter in Ω_m is 0.57 σ_post over
-   10 seeds. The VSF shows a common shape residual at R ≈ 22 h⁻¹Mpc that the Vdn model does not follow (R16).
-   The calibrated F rises steadily with dilution, +0.009 per 10 % removed (≈ 28σ against the dilution-seed
-   scatter) (R16).
-5. **What the F drift does to cosmology (R18).** Keeping F fixed at its full-density value biases σ_8 by
-   +4.4σ at 50 % density (mean over 10 dilution seeds); recalibrating F per density brings this to +1.6σ. Ω_m is
-   +1.7 to +2.8σ high below 90 % in both cases. The pulls show why: the diluted VSF changes *shape* relative to Vdn (too few of the largest voids), and
-   no single F can absorb that.
+   fit when R_min ≳ 2 R_floor and give an F that is 4–8σ too high below it, for BitVF and REVOLVER alike.
+   Rescaling full-density centres with sparse tracers reproduces the shift, which points to the cleaning rather
+   than the finder (R02; standard bins, BitVF at one reconstruction).
+2. **With the same cleaning, BitVF and REVOLVER give the same calibration line within errors** (BitVF at one
+   reconstruction). F at b_eff σ_8 = 0.87: 1.412 ± 0.021 (BitVF) vs 1.417 ± 0.023 (REVOLVER, three samples).
+   VERSUS centres need a larger F (1.58, from two samples) (R11). At full density the truth lies inside the 95 %
+   region for all 13 accepted catalogues and inside the 68 % region for 8; for VERSUS and VIDE the F prior was
+   fitted on the same catalogue (R12).
+3. **Density sweep with BitVF at one reconstruction (superseded for BitVF).** A logistic fit to pass/fail of the
+   fixed-F fit puts the failure point at ≈ 80 % of 100P for VERSUS, 49 % for BitVF, 47 % for REVOLVER and 36 % for
+   VIDE 2.0; the fit form was chosen after the scan was seen (R13). Passing is not accuracy: VIDE's and REVOLVER's
+   Ω_m run low (R14, R15). One dilution realisation per density suggested BitVF stays centred on the truth to
+   ≈ 60 %, but with ten dilution seeds the truth is inside its 68 % region in only 9, 5 and 2 of 10 at 90, 75 and
+   50 % (R15).
+4. **BitVF at 50 reconstructions, the current baseline (R16).** The fixed-F fit passes for 10, 7 and 0 of 10
+   dilution seeds at 90, 75 and 50 %, with a failure point near 70 % [67, 75]. The calibrated F rises with every
+   10 % of haloes removed by 0.009, in all 10 dilution seeds. Reconstruction-seed scatter in Ω_m is 0.57 σ_post,
+   and 4 of 10 reconstruction seeds fail the fit at full density because of a shared residual at R ≈ 22 h⁻¹Mpc
+   that Vdn does not follow.
+5. **What the F drift does to cosmology (R18).** Keeping F at its full-density value biases σ_8 by +4.4σ at 50 %
+   density (mean over 10 dilution seeds); recalibrating F per density reduces this to +1.6σ. Ω_m is 1.7–2.8σ high
+   below 90 % either way. The VSF pulls suggest a change of *shape* relative to Vdn (a deficit in the largest bin)
+   that one F cannot absorb; a check at a larger R_min is running and one at a single reconstruction is planned.
 
 | | |
 |:---:|:---:|
 | ![F fixed vs per-density](figures/fig_F_fixed_vs_per_density.png) | ![F vs density](figures/fig_F_vs_density_nrec50.png) |
 | *R18: Ω_m, σ_8 and truth credible level per dilution seed, BitVF Nrec 50, F fixed at 100 % (blue) vs recalibrated per density (red).* | *R16: calibrated F vs halo density, BitVF Nrec 50; small squares are single dilution seeds.* |
-| ![contours](figures/fig_contours_by_finder_nrec1.png) | ![breakpoints](figures/fig_breakpoints_nrec1.png) |
-| *R14 (provisional, BitVF Nrec 1): Ω_m–σ_8 contours vs density for the four finders.* | *R13 (provisional): where each finder's fixed-calibration fit starts failing, and the selected R_min against 2 R_floor.* |
+| ![contours](figures/fig_contours_by_finder_nrec1.png) | ![VSF pulls](figures/fig_dilution_vsf_pulls.png) |
+| *R14, BitVF at one reconstruction (superseded for BitVF): Ω_m–σ_8 contours vs density, one dilution seed per density.* | *R18: pulls of the diluted BitVF Nrec 50 VSF against Vdn, per density.* |
 
 More figures and captions: [figures/README.md](figures/README.md).
 
 **Limits to keep in mind.** All results come from one simulation box, so every test shares one realisation of
-cosmic variance. The full-density calibration is fitted on the same box it is tested on, so those anchors are
-circular by construction; held-out calibrations are used where four samples exist (BitVF, REVOLVER). The
-BitVF results at one reconstruction (R10–R15) are being redone at 50 reconstructions.
+cosmic variance. Full-density calibrations are fitted on the same box they are tested on, so those anchors are
+circular by construction; held-out calibrations exist only for BitVF and REVOLVER, where at least three samples
+pass. The R18 anchor (reconstruction seed 42) itself fails the p ≥ 0.05 fit criterion at every cut. Nested
+dilutions make neighbouring densities correlated.
 
 ## Repository layout
 
@@ -119,21 +128,20 @@ The analysis itself needs a CosmoBolognaLib build with Python bindings (`CBL_HOM
 Aletheia halo catalogues, which are not public and are not included here. Run order and data layout are in
 [docs/reproducing.md](docs/reproducing.md).
 
-## My contributions beyond the analysis
+## Contributions to shared tools
 
-- Diagnosed a CosmoBolognaLib bug in which `BitVFbox` never passed the user seed to the optimal-transport
-  reconstruction, so runs were not reproducible. The fix was already on CBL master; all catalogues were
-  regenerated afterwards (R01).
-- Fixed a BitVF crash when a tracer sits within floating-point error of a grid-cell face (oriented face
-  selection with a tolerance, plus a Boost regression test), submitted upstream for review (R05).
-- Found that CBL's Vdn size function returns wrong values at isolated points of the bias grid, and added a
-  median filter in the fitters and a guard in the likelihood (R07).
+- Found that CosmoBolognaLib's `BitVFbox` never passed the user seed to the optimal-transport reconstruction, so
+  runs were not reproducible. The maintainers had already fixed it on master; all catalogues here were regenerated
+  with a fixed seed (R01).
+- Fixed a BitVF crash when a tracer sits within floating-point error of a grid-cell face (oriented face selection
+  with a tolerance, plus a Boost regression test). Pushed to a CosmoBolognaLib review branch; not yet merged (R05).
+- Found that CBL's Vdn size function returns wrong values at isolated points of the bias grid, and added a median
+  filter in the fitters and a guard in the likelihood. Not yet reported upstream (R07).
 
 ## Acknowledgements
 
-I thank Federico Marulli for supervising this work, Simone Sartori for BitVF, the Aletheia halo catalogues and
-advice on its settings, Sofia Contarini for the effective-bias framework, Luca Palmieri for SIF, and Tommaso
-Ronconi for discussions. The Aletheia simulations are described in Esposito et al. (2024). Void modelling uses
+I thank Federico Marulli for supervising this work, Simone Sartori for BitVF and the Aletheia halo catalogues,
+Sofia Contarini and Tommaso Ronconi for discussions, and Luca Palmieri for making SIF available. The Aletheia simulations are described in Esposito et al. (2024). Void modelling uses
 [CosmoBolognaLib](https://github.com/federicomarulli/CosmoBolognaLib) (Marulli, Veropalumbo & Moresco 2016).
 
 ## Citing

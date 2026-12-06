@@ -6,7 +6,7 @@ standard deviation of the run in question; "truth level" is the 2D credible leve
 (0 % = at the peak, 68 % = on the 1σ contour).
 
 Status tags: **current** · **provisional** (BitVF at Nrec = 1, being redone at Nrec = 50, D20) ·
-**setup** (tools validated, no science result yet).
+**superseded for BitVF** (the Nrec = 50 result differs; see the entry) · **setup** (tools validated, no science result yet).
 
 | ID | Topic | Status |
 |---|---|---|
@@ -22,8 +22,8 @@ Status tags: **current** · **provisional** (BitVF at Nrec = 1, being redone at 
 | R10 | R_min scan, half bins | provisional |
 | R11 | F lines per finder | provisional |
 | R12 | Ω_m–σ_8 at full density, all finders | provisional |
-| R13 | Fixed-F R_min vs density | provisional |
-| R14 | Contours vs density | provisional |
+| R13 | Fixed-F R_min vs density | superseded for BitVF (R16) |
+| R14 | Contours vs density | superseded for BitVF (R15, R16) |
 | R15 | Finder and dilution scatter | provisional for BitVF |
 | R16 | BitVF Nrec 50: reconstruction scatter and F vs density | current |
 | R17 | SIF/exodus set-up and validation | setup |
@@ -134,7 +134,9 @@ BitVF 50P/30P offsets follow the held-out F misses of R11: the prior, not the fi
 ≈ 50 % no cut passes for any finder: the largest cut that still leaves 6 bins with 20 voids each (R ≈ 22–23 h⁻¹Mpc
 in a 1 h⁻¹Gpc box) falls below 2 R_floor between 50 % and 25 %. Logistic fits to pass/fail over seeds and densities
 put the 50 % failure point at n̄ ≈ 1.64 × 10⁻³ (VERSUS, 80 % of 100P), 1.00 × 10⁻³ (BitVF, 49 %),
-0.96 × 10⁻³ (REVOLVER, 47 %) and 0.75 × 10⁻³ h³Mpc⁻³ (VIDE 2.0, 36 %).
+0.96 × 10⁻³ (REVOLVER, 47 %) and 0.75 × 10⁻³ h³Mpc⁻³ (VIDE 2.0, 36 %). The logistic form and the "survival"
+definition were chosen after the scan had been seen. **At Nrec 50 the BitVF failure point moves up to ≈ 70 %
+[67, 75] (R16).**
 **Read.** A finder-independent geometric limit from the shared cleaning sets most of the range; the finders differ
 in how close to it they survive. Relaxing to ≥ 4 bins adds only isolated passes.
 
@@ -149,16 +151,18 @@ in how close to it they survive. Relaxing to ≥ 4 bins adds only isolated passe
 - Precision of the best-constrained combination σ_8 Ω_m^α: VIDE 1.0–1.4 %, REVOLVER 1.2–1.7 %, BitVF 2.3–3.8 %,
   VERSUS ≈ 5 %. The watershed posteriors are thin ellipses along the degeneracy; BitVF's are nearly round, with the
   tightest marginal errors on Ω_m and σ_8 separately.
-**Read.** Passing a fit is not accuracy. BitVF stays closest to the truth over the densities where it passes, but
-the seed scatter near the edge is large: one dilution realisation per density places the onset of degradation only
-to about ±10 %.
+**Read.** Passing a fit is not accuracy. On one dilution realisation per density BitVF looked closest to the
+truth, but this did not survive more seeds: with ten dilution seeds the truth is inside BitVF's 68 % region in
+9/10, 5/10 and 2/10 runs at 90, 75 and 50 % (R15), and at Nrec 50 the fixed-F fit itself fails earlier (R16).
 
 ### R15 · Numerical and dilution scatter — provisional for BitVF
 **Measured.** Same 100P haloes, finder re-runs (BitVF seeds, periodic shifts for the others): Ω_m scatter
 0.29 σ_post (REVOLVER), 0.44 (VERSUS), 0.61 (VIDE 2.0), 0.72 (BitVF at Nrec 1). Ten dilution seeds at
 90/75/50 %: the scatter is 0.2–0.4 σ_post for VERSUS and 0.7–1.0 σ_post for REVOLVER and VIDE already at 90 %.
 REVOLVER's mean Ω_m drifts down with density (0.326 → 0.268 → 0.235, 6–11 standard errors from its 100 % value);
-VERSUS sits +1.2 to +1.4 σ_post high and VIDE −1.2 to −2.4 σ_post low at every density.
+VERSUS sits +1.2 to +1.4 σ_post high and VIDE −1.2 to −2.4 σ_post low at every density. BitVF (Nrec 1): mean Ω_m
+−0.5, −1.3 and +0.1 σ_post from the truth at 90, 75 and 50 %, with the truth inside the 68 % region in 9, 5 and 2
+of 10 runs; its seed scatter includes the Nrec 1 finder noise, so it is not a pure dilution scatter.
 **Read.** Dilution scatter is not negligible and has to be propagated. One parent catalogue means these numbers
 test stability and density dependence, not unbiasedness over realisations of the Universe.
 
@@ -166,15 +170,22 @@ test stability and density dependence, not unbiasedness over realisations of the
 **Measured** (100P, reconstruction seeds 42–51 plus three box shifts; F calibrated per run).
 - Cleaned voids: 10,640 ± 56 per seed. All 13 MCMCs converged.
 - Ω_m scatter over the 10 seeds: 0.57 σ_post (0.72 at Nrec 1); 0.27 σ_post over the 6 seeds that pass the
-  R_min rule, comparable to REVOLVER (0.29). Mean Ω_m − truth: −0.20 σ_post over all seeds.
+  R_min rule, similar to the box-shift scatter of REVOLVER (0.29, four shifts; a different test). Mean Ω_m − truth: −0.20 σ_post over all seeds.
 - 4 of 10 seeds fail the R_min rule at 100 %. All seeds share one residual pattern against Vdn, largest at
   R ≈ 21.7 h⁻¹Mpc (mean pull +2.2σ), with a deficit in the largest bin. The excess survives shifting the bin grid
   by ¼–¾ of a bin, is absent from REVOLVER and VIDE on the same haloes, and is absent at Nrec 1. The bin-to-bin
   scatter between seeds (0.6–1.1 σ_JK) is not in the jackknife covariance.
-- **F vs density** (Nrec 50, 10 dilution seeds per density, reconstruction seed fixed): F rises steadily by
-  0.0093 ± 0.0003 per 10 % of haloes removed at R_min = 18.1 (0.0080 ± 0.0003 at 21.7), about 28σ against the
-  dilution-seed scatter. At Nrec 1, F stays flat down to ≈ 65 %; the drift comes from Nrec, not from the
-  convergence threshold.
+- The R ≈ 22 excess is +3.3σ against Vdn (global p = 0.0075) and remains with threshold 10⁻².
+- Stricter acceptance (D19) at 100 %: with p ≥ 0.1 or 0.2 the truth stays inside 68 % for every passing seed (8/8,
+  6/6); with ≥ 10 bins no seed passes.
+- **F vs density** (Nrec 50, 10 dilution seeds per density, reconstruction seed fixed): F rises by
+  0.0093 ± 0.0003 per 10 % of haloes removed at R_min = 18.1 (0.0080 ± 0.0003 at 21.7), and it rises in all 10
+  dilution seeds. The quoted error treats densities as independent; nested dilutions are correlated, so it is
+  optimistic. At Nrec 1, F stays flat down to ≈ 65 %; the drift comes from Nrec, not from the convergence
+  threshold.
+- **Density test at Nrec 50** (fixed F, 10 dilution seeds): the fit passes for 10, 7 and 0 of 10 seeds at 90, 75
+  and 50 %; failure point ≈ 70 % [67, 75], against ≈ 49 % at Nrec 1 (R13). Ω_m scatter over dilution seeds:
+  0.88 σ_post at 90 %, 1.79 at 75 %.
 **Not checked.** Whether the R ≈ 22 feature is set by the cleaning acting on Nrec 50 voids; adding the finder
 noise to the likelihood.
 
@@ -188,7 +199,7 @@ should differ only through this mid-point sampling, which acts on every finder a
 
 ### R18 · Fixed vs per-density F: effect on Ω_m and σ_8 — current
 **Set-up.** BitVF Nrec 50, threshold 10⁻³; densities 90–50 % with 10 dilution seeds each, plus the 100 % anchor;
-R_min = 19.2 h⁻¹Mpc everywhere. Case 1: F fixed at the 100 % value (1.508). Case 2: F at the mean calibrated value
+R_min = 19.2 h⁻¹Mpc everywhere (the anchor, reconstruction seed 42, fails p ≥ 0.05 at every cut). Case 1: F fixed at the 100 % value (1.508). Case 2: F at the mean calibrated value
 of that density (1.513 at 90 % → 1.557 at 50 %). Same prior width in both cases, so only the centre moves.
 161 runs, all converged.
 **Measured** (mean pull over seeds, case 1 / case 2).
@@ -196,10 +207,11 @@ of that density (1.513 at 90 % → 1.557 at 50 %). Same prior width in both case
 - Ω_m: identical in both cases within 0.005; +0.6 at 90 % and +1.7 to +2.8σ below 90 %.
 - VSF pulls at the truth (case 2): at ≤ 80 % the data lie above Vdn at R ≈ 20–23 h⁻¹Mpc and 1.9–2.6σ below it in
   the largest bin (R ≈ 29). The high-Ω_m, high-σ_8 solution steepens the model and halves χ².
-**Read.** The drift of F with density mostly biases σ_8, the amplitude. The remaining Ω_m bias is the cosmology
-absorbing a change in VSF shape, a deficit of the largest voids relative to Vdn, which no single F can fix.
-**Running.** The same test at R_min = 21.7, which drops the two smallest bins, to see whether the small-R excess
-drives the Ω_m bias.
+**Read (interpretation, not yet tested).** The drift of F with density mostly biases σ_8, the amplitude. The
+remaining Ω_m bias looks like the cosmology absorbing a change in VSF shape, a deficit of the largest voids relative
+to Vdn, which no single F can fix.
+**Running / planned.** The same test at R_min = 21.7, which drops the two smallest bins (running), and at Nrec 1
+(planned), to see what drives the Ω_m bias.
 
 ![F fixed vs per density](../figures/fig_F_fixed_vs_per_density.png)
 ![VSF pulls vs density](../figures/fig_dilution_vsf_pulls.png)

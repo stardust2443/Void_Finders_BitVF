@@ -23,10 +23,12 @@ here so that nobody has to reconcile the two repositories by themselves.
 
 **"Universality of the linear void barrier slope, B_slope ≈ 0.91 for BitVF and REVOLVER (0.07σ apart)."**
 The numbers are superseded: they used the Planck 2018 fiducial, unseeded BitVF catalogues and the old binning,
-and B_slope belongs to a different parameterisation. **The qualitative finding survives.** With the same cleaning,
-BitVF and REVOLVER share one F(b_eff σ_8) line within errors: F = 1.412 ± 0.021 and 1.417 ± 0.023 at the pivot,
-slopes 1.02 ± 0.05 and 1.10 ± 0.09 (R11). VERSUS and VIDE 2.0 do not sit on it, so the statement now reads "the
-calibration depends on the void centres, not on the finder family" (R06, R11).
+and B_slope belongs to a different parameterisation. **The qualitative finding holds so far, at one BitVF
+reconstruction; it has not been redone at 50.** With the same cleaning, BitVF and REVOLVER give the same
+F(b_eff σ_8) line within errors: F = 1.412 ± 0.021 and 1.417 ± 0.023 at the pivot, slopes 1.02 ± 0.05 and
+1.10 ± 0.09, REVOLVER from three samples (R11). It is not universal across finders: VERSUS needs a much larger F,
+and VIDE 2.0, with the same basins as REVOLVER but different centres, differs by 5σ (R06), which points to the
+choice of void centre as what sets the calibration.
 
 **"σ_8 recovered to 1.2 % precision from haloes (0.8208 ± 0.009)."** Withdrawn, for two reasons. The value was
 compared with the wrong truth (0.811 instead of 0.828). More importantly, a prior test on the halo samples showed
@@ -51,5 +53,6 @@ numbers are not repeated here.
 ## What this project adds
 
 The thesis compared two finders at full density. This project compares four finders (a fifth is set up) under identical
-cleaning and statistics, measures their numerical scatter, and tests how each degrades as tracers are removed: the question
-that matters for sparse galaxy surveys (R13–R18).
+cleaning and statistics, measures their numerical scatter, and tests how each degrades as tracers are removed,
+which is the question that matters for sparse galaxy surveys (R13–R18). So far the answer is not the one expected
+for BitVF (README, R16).

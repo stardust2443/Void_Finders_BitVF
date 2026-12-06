@@ -1,6 +1,7 @@
 # Analysis decisions
 
-Choices that shape the analysis, with the reason for each. Most were agreed with the supervisor; superseded
+Choices that shape the analysis, with the reason for each. Most were set or agreed with the supervisor; D05, D09
+and the BitVF threshold in D20 were my own choices. Superseded
 decisions stay listed so that older results can be read in their context. Numbering follows the project log
 (D11 concerned internal project organisation and is omitted).
 
@@ -91,7 +92,8 @@ acceptance identically for all finders (p ≥ 0.1 or 0.2, ≥ 10 bins) and check
 full density. A finder that cannot meet the criteria fails.
 
 **D20 · BitVF baseline: Nrec 50, threshold 10⁻³.** The BitVF paper shows that several reconstructions are needed for
-convergence, so Nrec = 1 is not a fair baseline. The threshold follows the BitVF paper. Kept: σ_sm = 0 (R04), cell size 1 mean separation, a fixed non-zero
+convergence, so Nrec = 1 is not a fair baseline. The threshold 10⁻³ is my choice, following the BitVF paper, and
+is awaiting the supervisor's confirmation. Kept: σ_sm = 0 (R04), cell size 1 mean separation, a fixed non-zero
 seed, one build for all catalogues of an analysis. Every BitVF result at Nrec 1 is provisional until redone.
 
 **D21 · Nrec 50 only; separate scatter sources.** Do not mix error bars from different sources in one plot: at

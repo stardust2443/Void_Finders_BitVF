@@ -14,8 +14,9 @@ Every number used by the code (box geometry, effective volume, bins, fiducial co
   particles; 2.06 M to 6.06 M haloes, mean separation 7.9 to 5.5 h⁻¹Mpc) and six disjoint mass bins
   (`make_halo_mass_bins.py`).
 - **Effective bias** b_eff from the halo two-point function on large scales, b_eff = √(ξ_hh/ξ_lin)
-  (`measure_beff_2pcf.py`); Tinker et al. (2010) values from the halo masses are kept as a cross-check
-  (`setup_aletheia_truth.py`).
+  (`measure_beff_2pcf.py`), used as the x-axis of the F lines. Tinker et al. (2010) values from the halo masses
+  are kept as a cross-check (`setup_aletheia_truth.py`). In the MCMC the threshold is parameterised directly by
+  F (δ_v,DM = δ_v,tr / F), so the b_eff value passed to CBL cancels.
 - **Dilutions** (`make_halo_dilutions.py`): nested random subsamples of 100P (b_eff unchanged), with several
   dilution seeds per density. **Shifts** (`make_halo_shifts.py`): random periodic translations of the box, used to
   measure the numerical scatter of finders that have no internal seed.
